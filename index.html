@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambika Gupta | Machine learning projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%232563c9'/><text x='20' y='27' text-anchor='middle' font-family='serif' font-size='20' fill='white'>AG</text></svg>">
+<style>
+:root{color-scheme:light;--bg:#f7faff;--card:#fff;--ink:#17233d;--mute:#52607a;--line:#dbe6f6;--a:#2563c9;--on:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:1.08rem/1.6 'Source Sans 3',sans-serif}
+main,nav,footer{max-width:1000px;margin:auto;padding:0 20px}
+nav{display:flex;gap:20px;justify-content:flex-end;padding-top:18px}
+a{color:var(--a);font-weight:600}
+h1,h2,h3{font-family:'Libre Baskerville',serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:40px 0 12px}
+h2{font-size:2rem;margin:72px 0 20px}
+p{max-width:62ch;color:var(--mute)}
+canvas{width:100%;height:260px;margin-top:28px;border:1px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin-bottom:8px}
+.card a{display:inline-block;margin:12px 16px 0 0}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 28px}
+dt{font-weight:600}dd{color:var(--mute)}
+form{display:grid;gap:12px;max-width:520px}
+input,textarea{font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:600;padding:12px;border:0;border-radius:8px;background:var(--a);color:var(--on);cursor:pointer}
+footer{padding-top:48px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:20px}
+@media(max-width:500px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tags span{border:1px solid var(--line);border-radius:20px;padding:1px 10px;font-size:.9rem}
+#filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}#filters button{padding:6px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line)}#filters button[aria-pressed=true]{background:var(--a);color:var(--on)}
+.cat{font-weight:600;color:var(--a)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);justify-content:center;flex-wrap:wrap;gap:6px 26px;padding-top:14px;padding-bottom:14px}
+nav a{color:var(--ink);text-decoration:none}nav a.on{color:var(--a)}
+h2[id],section[id]{scroll-margin-top:90px}
+.hero{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding-top:56px}
+.hero>div{flex:1 1 320px}.hero h1{margin:4px 0 8px}.hero h3{margin-bottom:12px}
+.hero img{width:min(260px,70vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--a);margin:auto}
+.open{margin:16px 0;color:var(--ink);font-weight:600}
+.btn{display:inline-block;background:var(--a);color:var(--on);border:2px solid var(--a);border-radius:8px;padding:9px 18px;text-decoration:none;margin:0 8px 8px 0}
+.btn.ghost{background:none;color:var(--a)}
+.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:var(--a)}
+@media(max-width:600px){nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+nav{justify-content:flex-start;max-width:1200px;align-items:center;gap:6px 20px}
+.brand{display:flex;align-items:center;gap:8px;margin-right:auto}
+.mark{font:700 1.1rem 'Libre Baskerville',serif;background:var(--a);color:#fff;border-radius:9px;padding:4px 9px}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--a)}
+.blue{color:var(--a)}.num{display:block;margin-bottom:4px}
+.ticker{height:2.2rem;overflow:hidden;margin:-12px 0 20px}
+.ticker ul{list-style:none;padding:0;animation:up 12s infinite}
+.ticker li{height:2.2rem;line-height:2.2rem;font:700 1.4rem/2.2rem 'Libre Baskerville',serif;color:var(--a)}
+@keyframes up{0%,12%{transform:translateY(0)}16%,28%{transform:translateY(-2.2rem)}33%,45%{transform:translateY(-4.4rem)}50%,62%{transform:translateY(-6.6rem)}66%,78%{transform:translateY(-8.8rem)}83%,95%{transform:translateY(-11rem)}100%{transform:translateY(-13.2rem)}}
+.social{display:flex;gap:16px;margin-top:12px;font-size:1.8rem}
+.tags span{border:0;border-radius:8px;padding:3px 10px;background:#e3edff;color:#1c4796}
+.tags span:nth-child(5n+2){background:#dcf7e9;color:#11603d}
+.tags span:nth-child(5n+3){background:#fff1cc;color:#7a4d00}
+.tags span:nth-child(5n+4){background:#efe6ff;color:#52279b}
+.tags span:nth-child(5n){background:#ffe3e6;color:#99202f}
+.cat{display:inline-block;margin-bottom:10px;padding:2px 12px;border-radius:20px;font-size:.9rem;background:#efe6ff;color:#52279b}
+.cat[data-c="NLP"]{background:#dcf7e9;color:#11603d}.cat[data-c="Data analytics"]{background:#fff1cc;color:#7a4d00}
+@media(max-width:600px){.brand{margin-right:0}}
+@media(prefers-reduced-motion:reduce){.ticker{height:auto}.ticker ul{animation:none;display:flex;flex-wrap:wrap;gap:0 16px}.ticker li:last-child{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="brand"><span class="mark">AG</span><img src="profile.jpg" alt="Ambika Gupta" onerror="this.remove()"></div><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#leadership">Leadership</a><a href="#certifications">Certifications</a><a href="#events">Attended Events</a><a href="#contact">Contact Me</a></nav>
+<main id="home">
+<div class="hero">
+<div>
+<p>Hello, I’m</p>
+<h1>Ambika Gupta</h1>
+<h3>Data science student and aspiring data analyst</h3>
+<p class="open">Open to work in</p>
+<div class="ticker" aria-label="Delhi NCR, Gurgaon, Noida, Jaipur, Pune, Bangalore"><ul aria-hidden="true"><li>Delhi NCR</li><li>Gurgaon</li><li>Noida</li><li>Jaipur</li><li>Pune</li><li>Bangalore</li><li>Delhi NCR</li></ul></div>
+<p>I turn data into working apps and dashboards using Python, SQL, Power BI and machine learning.</p>
+<p class="open">Open to data science and data analytics internships</p>
+<a class="btn" href="#projects">View my projects</a> <a class="btn ghost" href="#contact">Let’s connect</a> <a class="btn ghost" href="resume.pdf" download="Ambika_Gupta_Resume.pdf"><i class="fa-solid fa-download"></i> Download resume</a>
+<div class="social">
+<a href="https://github.com/ambiSA1166" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+<a href="https://linkedin.com/in/ambika-gupta-55b9ba2bb" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+<a href="https://leetcode.com/u/qDusjQmVml/" aria-label="LeetCode" title="LeetCode"><i class="fa-solid fa-code"></i></a>
+</div>
+</div>
+</div>
+
+
+<h2 id="about">About</h2>
+<p>I like taking raw data all the way to something people can use: cleaning it, finding patterns, building models and presenting the results in a web app or dashboard.</p>
+<div class="grid" style="margin-top:20px">
+<article class="card"><h3>Machine learning</h3><p>Regression, clustering and recommendation models, from exploration to evaluation.</p></article>
+<article class="card"><h3>Data analysis</h3><p>Power BI dashboards with DAX measures, KPIs and time comparisons.</p></article>
+<article class="card"><h3>Deployment</h3><p>APIs and apps built with FastAPI, Streamlit and Docker.</p></article>
+</div>
+
+<h3 style="margin:28px 0 12px">Education</h3>
+<article class="card"><h3>B.Tech, Computer Science (Data Science)</h3><p>Sharda University Agra, 2024 to 2028. CGPA: 8.5. Coursework: data structures and algorithms, database management systems, probability and statistics, machine learning foundations, Python.</p></article>
+
+<h2 id="skills">Technical <span class="blue">Skills</span></h2>
+<div class="grid">
+<article class="card"><span class="num">01</span><h3>Languages</h3><div class="tags"><span>Python</span><span>SQL</span></div></article>
+<article class="card"><span class="num">02</span><h3>Data</h3><div class="tags"><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Power BI</span><span>DAX</span><span>data modelling</span></div></article>
+<article class="card"><span class="num">03</span><h3>Machine learning</h3><div class="tags"><span>scikit-learn</span><span>regression</span><span>clustering</span><span>PCA</span></div></article>
+<article class="card"><span class="num">04</span><h3>Deep learning</h3><div class="tags"><span>ANN</span><span>CNN</span><span>RNN</span><span>LSTM</span><span>GRU</span></div></article>
+<article class="card"><span class="num">05</span><h3>Text processing</h3><div class="tags"><span>NLTK</span><span>stemming</span><span>lemmatization</span><span>POS tagging</span><span>BoW</span><span>TF-IDF</span><span>Word2Vec</span></div></article>
+<article class="card"><span class="num">06</span><h3>Tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>Jupyter Notebook</span><span>VS Code</span></div></article>
+<article class="card"><span class="num">07</span><h3>Web and deployment</h3><div class="tags"><span>FastAPI</span><span>Pydantic</span><span>Jinja2</span><span>Streamlit</span><span>HTML</span><span>CSS</span><span>Docker</span><span>Render</span><span>Vercel</span></div></article>
+</div>
+
+<h2 id="projects">Projects</h2>
+<p id="filters"></p>
+<div class="grid" id="list"></div>
+
+<section id="leadership" hidden><h2>Leadership</h2><div class="grid"></div></section>
+
+<h2>Problem solving</h2>
+<article class="card"><h3>LeetCode</h3><p>I use LeetCode to practise data structures and algorithms, and to get better at breaking a problem into clear, efficient steps.</p><a href="https://leetcode.com/u/qDusjQmVml/">View my LeetCode profile</a></article>
+
+<h2 id="certifications">Certifications</h2>
+<div class="grid"><article class="card"><h3>Python for Data Science</h3><p>NPTEL, August 2025. Credential ID: NPTEL25CS1045430300238</p></article></div>
+
+<section id="events" hidden><h2>Attended events</h2><div class="grid"></div></section>
+
+<h2 id="contact">Contact me</h2>
+<form id="f">
+<input name="name" placeholder="Your name" aria-label="Your name" required>
+<input name="email" type="email" placeholder="Your email" aria-label="Your email" required>
+<textarea name="message" rows="5" placeholder="Your message" aria-label="Your message" required></textarea>
+<button>Send message</button>
+<p id="status" role="status"></p>
+</form>
+</main>
+<footer id="links"><span>© 2027 Ambika Gupta</span><a href="#home">Back to top</a></footer>
+<script>
+// EDIT THESE
+const ME = {
+  email: "ambikagupta1166@gmail.com",
+  formspree: "", // your Formspree form ID
+  links: { GitHub: "https://github.com/ambiSA1166", LinkedIn: "https://linkedin.com/in/ambika-gupta-55b9ba2bb", X: "", Instagram: "" }
+};
+
+// Projects: title, category, description, skills, code repo, demo
+const G = "https://github.com/ambiSA1166/";
+const P = [
+ ["Battery life predictor","Machine learning","Estimates a lithium-ion battery’s remaining cycles from over 15,000 cycle records.","Python, scikit-learn, Random Forest, FastAPI, Pydantic, Docker","RUL-battery-project","https://battery-rul-docker.onrender.com/"],
+ ["Movie recommender","NLP","Suggests similar films from their overviews, genres and taglines.","Python, NLTK, TF-IDF, cosine similarity, FastAPI, Streamlit","Movie-Recommendation-System-using-NLP-TF-IDF-Fast-API","https://movie-recommendation-system-using-nlp-tf-ewle.onrender.com/docs"],
+ ["Customer segmentation","Machine learning","Groups 4,300+ retail customers into four segments using RFM analysis.","Python, pandas, PCA, K-Means, Streamlit","customer-segmentation-dashboard","https://ambika-uci-customer-segmentation.streamlit.app/"],
+ ["E-commerce sales dashboard","Data analytics","Tracks 2018 sales and profit by state, category and month.","Power BI, DAX, data modelling","E-commerce_sales_dashboard"],
+ ["Mobile sales dashboard","Data analytics","Analyses 3,835 transactions with month-to-date and year-over-year views.","Power BI, DAX, time intelligence, data modelling","Mobile-Sales-Dashboard-using-PowerBI"]
+];
+const list = document.getElementById("list"), filters = document.getElementById("filters");
+function show(cat) {
+  list.innerHTML = P.filter(p => cat === "All" || p[1] === cat).map(([t, c, d, k, repo, demo]) =>
+    `<article class="card"><span class="cat" data-c="${c}">${c}</span><h3>${t}</h3><p>${d}</p><div class="tags">${k.split(", ").map(x => `<span>${x}</span>`).join("")}</div><a href="${G + repo}">Code</a>${demo ? `<a href="${demo}">Live demo</a>` : ""}</article>`).join("");
+  [...filters.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === cat));
+}
+for (const c of ["All", ...new Set(P.map(p => p[1]))]) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = c; b.onclick = () => show(c);
+  filters.append(b);
+}
+show("All");
+
+// Add your own entries as ["Title", "What you did, where and when"]
+const EXTRA = { leadership: [], events: [] };
+for (const [id, items] of Object.entries(EXTRA)) {
+  const section = document.getElementById(id);
+  document.querySelector(`nav a[href="#${id}"]`).hidden = !items.length;
+  section.hidden = !items.length;
+  section.querySelector(".grid").innerHTML = items.map(([t, d]) => `<article class="card"><h3>${t}</h3><p>${d}</p></article>`).join("");
+}
+
+// Highlight the section being read
+const nav = [...document.querySelectorAll("nav a")];
+function mark() {
+  let current = nav[0];
+  for (const a of nav) {
+    if (!a.hidden && document.querySelector(a.hash).getBoundingClientRect().top < 140) current = a;
+  }
+  if (innerHeight + scrollY >= document.body.scrollHeight - 2) current = nav.at(-1);
+  nav.forEach(a => a.classList.toggle("on", a === current));
+}
+addEventListener("scroll", mark, { passive: true });
+mark();
+
+const footer = document.getElementById("links");
+for (const [name, url] of Object.entries(ME.links)) {
+  if (!url) continue;
+  const a = document.createElement("a");
+  a.href = url; a.textContent = name;
+  footer.append(a);
+}
+
+const form = document.getElementById("f"), status = document.getElementById("status");
+form.onsubmit = async e => {
+  e.preventDefault();
+  const d = new FormData(form);
+  if (!ME.formspree) {
+    location.href = `mailto:${ME.email}?subject=${encodeURIComponent("Portfolio message from " + d.get("name"))}&body=${encodeURIComponent(d.get("message") + "\n\n" + d.get("email"))}`;
+    status.textContent = "Your email app should open with the message ready to send.";
+    return;
+  }
+  status.textContent = "Sending...";
+  try {
+    const r = await fetch("https://formspree.io/f/" + ME.formspree, { method: "POST", body: d, headers: { Accept: "application/json" } });
+    if (!r.ok) throw new Error();
+    form.reset();
+    status.textContent = "Message sent.";
+  } catch {
+    status.textContent = "Message not sent. Please email " + ME.email;
+  }
+};
+
+</script>
+</body>
+</html>
