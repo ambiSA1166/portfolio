@@ -65,6 +65,38 @@ nav{justify-content:flex-start;max-width:1200px;align-items:center;gap:6px 20px}
 .cat[data-c="NLP"]{background:#dcf7e9;color:#11603d}.cat[data-c="Data analytics"]{background:#fff1cc;color:#7a4d00}
 @media(max-width:600px){.brand{margin-right:0}}
 @media(prefers-reduced-motion:reduce){.ticker{height:auto}.ticker ul{animation:none;display:flex;flex-wrap:wrap;gap:0 16px}.ticker li:last-child{display:none}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:48px;margin-top:72px;scroll-margin-top:90px}
+.about h2{margin:8px 0 18px}.about p{margin-bottom:14px}
+.avatar{width:140px;height:140px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font:700 2.4rem 'Libre Baskerville',serif;outline:2px solid var(--line);outline-offset:5px;margin:6px 0 28px 6px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}.fact i{color:var(--a);margin-right:8px}
+.label{color:var(--a);font-weight:600;border-bottom:3px solid var(--a);display:inline-block;padding-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:24px}
+.stats div{background:var(--card);border-left:4px solid var(--a);border-radius:8px;padding:16px;box-shadow:0 4px 14px #17233d12}
+.stats strong,.stats span{display:block}.stats span{color:var(--mute);font-size:.95rem}
+@media(max-width:760px){.about{grid-template-columns:1fr;gap:24px}}
+#skills .label{font:600 1rem 'Source Sans 3',sans-serif;margin-bottom:12px}
+.kit{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:grid;grid-template-columns:230px 1fr;gap:16px;padding:22px 28px;border-top:1px solid var(--line);align-items:center}
+.row:first-child{border-top:0}.row:nth-child(even){background:var(--bg)}
+.row h3{font:600 1.05rem 'Source Sans 3',sans-serif;color:var(--a)}
+.row .tags{margin:0;gap:10px}
+.tags span,.tags span:nth-child(n){background:var(--card);color:var(--ink);border:1px solid #c3d8fa;border-radius:10px;padding:5px 14px}
+#list .card{border-radius:22px;padding:30px;border-color:#c3d8fa;display:flex;flex-direction:column;align-items:flex-start}
+#list .tags{margin:16px 0}#list .tags span{background:#eef4ff;color:var(--a);border:0;border-radius:8px;padding:3px 12px}
+#list hr{width:100%;border:0;border-top:1px solid var(--line);margin-top:auto}
+#list h3{margin:6px 0 10px}
+@media(max-width:650px){.row{grid-template-columns:1fr;gap:10px;padding:18px}}
+.more{margin-top:22px}.more ul{margin:8px 0 0 20px}.more li{margin-bottom:6px}.more a{display:inline;margin:0}
+.openline{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-weight:600;white-space:nowrap}
+.openline .ticker{height:1.6rem;margin:0}
+.openline .ticker li{height:1.6rem;line-height:1.6rem;font-size:1.05rem}
+@keyframes up{0%,12%{transform:translateY(0)}16%,28%{transform:translateY(-1.6rem)}33%,45%{transform:translateY(-3.2rem)}50%,62%{transform:translateY(-4.8rem)}66%,78%{transform:translateY(-6.4rem)}83%,95%{transform:translateY(-8rem)}100%{transform:translateY(-9.6rem)}}
+@media(prefers-reduced-motion:reduce){.openline{white-space:normal;flex-wrap:wrap}.openline .ticker{height:auto}}
+.soon{margin-top:22px;text-align:center;padding:30px 20px;border:2px dashed var(--a);border-radius:22px;background:var(--card)}
+.soon h3{color:var(--a);margin-bottom:6px}.soon p{margin:auto}
+.hero{align-items:flex-start}
+.hero .portrait{width:min(300px,70vw);height:auto;border-radius:16px;margin:0 0 0 auto}
+@media(max-width:700px){.hero .portrait{margin:0 auto;order:-1}}
 </style>
 </head>
 <body>
@@ -75,8 +107,7 @@ nav{justify-content:flex-start;max-width:1200px;align-items:center;gap:6px 20px}
 <p>Hello, I’m</p>
 <h1>Ambika Gupta</h1>
 <h3>Data science student and aspiring data analyst</h3>
-<p class="open">Open to work in</p>
-<div class="ticker" aria-label="Delhi NCR, Gurgaon, Noida, Jaipur, Pune, Bangalore"><ul aria-hidden="true"><li>Delhi NCR</li><li>Gurgaon</li><li>Noida</li><li>Jaipur</li><li>Pune</li><li>Bangalore</li><li>Delhi NCR</li></ul></div>
+<div class="openline"><span>Open to work in</span><div class="ticker" aria-label="Delhi NCR, Gurgaon, Noida, Jaipur, Pune, Bangalore"><ul aria-hidden="true"><li>Delhi NCR</li><li>Gurgaon</li><li>Noida</li><li>Jaipur</li><li>Pune</li><li>Bangalore</li><li>Delhi NCR</li></ul></div></div>
 <p>I turn data into working apps and dashboards using Python, SQL, Power BI and machine learning.</p>
 <p class="open">Open to data science and data analytics internships</p>
 <a class="btn" href="#projects">View my projects</a> <a class="btn ghost" href="#contact">Let’s connect</a> <a class="btn ghost" href="resume.pdf" download="Ambika_Gupta_Resume.pdf"><i class="fa-solid fa-download"></i> Download resume</a>
@@ -86,39 +117,60 @@ nav{justify-content:flex-start;max-width:1200px;align-items:center;gap:6px 20px}
 <a href="https://leetcode.com/u/qDusjQmVml/" aria-label="LeetCode" title="LeetCode"><i class="fa-solid fa-code"></i></a>
 </div>
 </div>
+<img class="portrait" src="portrait.jpg" alt="Portrait of Ambika Gupta">
 </div>
 
 
-<h2 id="about">About</h2>
-<p>I like taking raw data all the way to something people can use: cleaning it, finding patterns, building models and presenting the results in a web app or dashboard.</p>
-<div class="grid" style="margin-top:20px">
-<article class="card"><h3>Machine learning</h3><p>Regression, clustering and recommendation models, from exploration to evaluation.</p></article>
-<article class="card"><h3>Data analysis</h3><p>Power BI dashboards with DAX measures, KPIs and time comparisons.</p></article>
-<article class="card"><h3>Deployment</h3><p>APIs and apps built with FastAPI, Streamlit and Docker.</p></article>
+<section class="about" id="about">
+<div>
+<div class="avatar">AG</div>
+<p class="fact"><i class="fa-solid fa-graduation-cap"></i> B.Tech CSE (Data Science), 2024 to 2028, Sharda University Agra</p>
+<p class="fact"><i class="fa-solid fa-location-dot"></i> Based in Agra, open to Delhi NCR, Gurgaon, Noida, Jaipur, Pune and Bangalore</p>
+<p class="fact"><i class="fa-solid fa-award"></i> NPTEL certified in Python for Data Science, August 2025</p>
 </div>
+<div>
+<p class="label">About me</p>
+<h2>Turning raw data into informed decisions</h2>
+<p>I am a Computer Science undergraduate specialising in Data Science, with project experience in Python, Power BI, machine learning and web deployment. My work includes interactive sales dashboards, customer segmentation, a movie recommender, a battery life prediction application and a SQL library management system.</p>
+<p>I focus on the complete process: cleaning data, analysing it, building suitable models and presenting the results clearly. I am seeking a data science or data analyst internship where I can contribute and continue to learn.</p>
+<div class="stats">
+<div><strong>10+ projects</strong><span>Machine learning, analytics and SQL</span></div>
+<div><strong>150+ questions</strong><span>Solved on LeetCode</span></div>
+<div><strong>8.5 CGPA</strong><span>B.Tech, Data Science</span></div>
+</div>
+</div>
+</section>
 
 <h3 style="margin:28px 0 12px">Education</h3>
 <article class="card"><h3>B.Tech, Computer Science (Data Science)</h3><p>Sharda University Agra, 2024 to 2028. CGPA: 8.5. Coursework: data structures and algorithms, database management systems, probability and statistics, machine learning foundations, Python.</p></article>
 
-<h2 id="skills">Technical <span class="blue">Skills</span></h2>
-<div class="grid">
-<article class="card"><span class="num">01</span><h3>Languages</h3><div class="tags"><span>Python</span><span>SQL</span></div></article>
-<article class="card"><span class="num">02</span><h3>Data</h3><div class="tags"><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Power BI</span><span>DAX</span><span>data modelling</span></div></article>
-<article class="card"><span class="num">03</span><h3>Machine learning</h3><div class="tags"><span>scikit-learn</span><span>regression</span><span>clustering</span><span>PCA</span></div></article>
-<article class="card"><span class="num">04</span><h3>Deep learning</h3><div class="tags"><span>ANN</span><span>CNN</span><span>RNN</span><span>LSTM</span><span>GRU</span></div></article>
-<article class="card"><span class="num">05</span><h3>Text processing</h3><div class="tags"><span>NLTK</span><span>stemming</span><span>lemmatization</span><span>POS tagging</span><span>BoW</span><span>TF-IDF</span><span>Word2Vec</span></div></article>
-<article class="card"><span class="num">06</span><h3>Tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>Jupyter Notebook</span><span>VS Code</span></div></article>
-<article class="card"><span class="num">07</span><h3>Web and deployment</h3><div class="tags"><span>FastAPI</span><span>Pydantic</span><span>Jinja2</span><span>Streamlit</span><span>HTML</span><span>CSS</span><span>Docker</span><span>Render</span><span>Vercel</span></div></article>
+<h2 id="skills"><span class="label">Technical skills</span><br>My Toolkit</h2>
+<div class="kit">
+<div class="row"><h3>Languages</h3><div class="tags"><span>Python</span><span>SQL</span></div></div>
+<div class="row"><h3>Data</h3><div class="tags"><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Power BI</span><span>DAX</span><span>data modelling</span></div></div>
+<div class="row"><h3>Supervised and unsupervised learning</h3><div class="tags"><span>Linear Regression</span><span>Logistic Regression</span><span>PCA</span><span>KNN</span><span>K-Means</span><span>SVM</span><span>Decision Tree</span><span>Random Forest</span><span>Naive Bayes</span><span>XGBoost</span></div></div>
+<div class="row"><h3>Evaluation and optimisation</h3><div class="tags"><span>Model Evaluation</span><span>Cross-Validation</span><span>Hyperparameter Tuning</span><span>Model Optimisation</span><span>Feature Engineering</span></div></div>
+<div class="row"><h3>Deep learning</h3><div class="tags"><span>ANN</span><span>CNN</span><span>RNN</span><span>LSTM</span><span>GRU</span></div></div>
+<div class="row"><h3>Text processing</h3><div class="tags"><span>NLTK</span><span>stemming</span><span>lemmatization</span><span>POS tagging</span><span>BoW</span><span>TF-IDF</span><span>Word2Vec</span></div></div>
+<div class="row"><h3>Tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>Jupyter Notebook</span><span>VS Code</span></div></div>
+<div class="row"><h3>Web and deployment</h3><div class="tags"><span>FastAPI</span><span>Pydantic</span><span>Jinja2</span><span>Streamlit</span><span>HTML</span><span>CSS</span><span>Docker</span><span>Render</span><span>Vercel</span></div></div>
 </div>
 
 <h2 id="projects">Projects</h2>
 <p id="filters"></p>
 <div class="grid" id="list"></div>
+<div class="soon"><h3>The next build is in progress</h3><p>New ideas, sharper models and more to explore. Stay tuned.</p></div>
+<div class="card more"><h3>More work</h3><ul>
+<li><strong>Kaggle:</strong> <a href="https://github.com/ambiSA1166/Spaceship-Titanic-Kaggle-Competition">Spaceship Titanic</a> (0.80430 public score) and <a href="https://github.com/ambiSA1166/titanic-survival-prediction">Titanic</a></li>
+<li><strong>Machine learning:</strong> <a href="https://github.com/ambiSA1166/Loan-Repayment-Prediction-System">Loan Repayment Prediction</a> and <a href="https://github.com/ambiSA1166/California_housing_Price_prediction">California Housing</a></li>
+<li><strong>SQL:</strong> <a href="https://github.com/ambiSA1166/Library-Management-SQL-Project">Library Management System</a></li>
+<li><strong>Analysis:</strong> <a href="https://github.com/ambiSA1166/SuperMarket_Sales_Analysis">Supermarket Sales</a> and <a href="https://github.com/ambiSA1166/EDA-on-zomato-dataset">Zomato EDA</a></li>
+</ul></div>
 
 <section id="leadership" hidden><h2>Leadership</h2><div class="grid"></div></section>
 
 <h2>Problem solving</h2>
-<article class="card"><h3>LeetCode</h3><p>I use LeetCode to practise data structures and algorithms, and to get better at breaking a problem into clear, efficient steps.</p><a href="https://leetcode.com/u/qDusjQmVml/">View my LeetCode profile</a></article>
+<article class="card"><h3>LeetCode</h3><p>I have solved more than 150 questions on LeetCode. I use it to practise data structures and algorithms, and to get better at breaking a problem into clear, efficient steps.</p><a href="https://leetcode.com/u/qDusjQmVml/">View my LeetCode profile</a></article>
 
 <h2 id="certifications">Certifications</h2>
 <div class="grid"><article class="card"><h3>Python for Data Science</h3><p>NPTEL, August 2025. Credential ID: NPTEL25CS1045430300238</p></article></div>
@@ -147,7 +199,7 @@ const ME = {
 const G = "https://github.com/ambiSA1166/";
 const P = [
  ["Battery life predictor","Machine learning","Estimates a lithium-ion battery’s remaining cycles from over 15,000 cycle records.","Python, scikit-learn, Random Forest, FastAPI, Pydantic, Docker","RUL-battery-project","https://battery-rul-docker.onrender.com/"],
- ["Movie recommender","NLP","Suggests similar films from their overviews, genres and taglines.","Python, NLTK, TF-IDF, cosine similarity, FastAPI, Streamlit","Movie-Recommendation-System-using-NLP-TF-IDF-Fast-API","https://movie-recommendation-system-using-nlp-tf-ewle.onrender.com/docs"],
+ ["Movie recommender","NLP","Suggests similar films from their overviews, genres and taglines.","Python, NLTK, TF-IDF, cosine similarity, FastAPI, Streamlit","Movie-Recommendation-System-using-NLP-TF-IDF-Fast-API","https://movie-recommendation-system-using-nlp-tf-idf-fast-api-mwa6bg8e.streamlit.app/"],
  ["Customer segmentation","Machine learning","Groups 4,300+ retail customers into four segments using RFM analysis.","Python, pandas, PCA, K-Means, Streamlit","customer-segmentation-dashboard","https://ambika-uci-customer-segmentation.streamlit.app/"],
  ["E-commerce sales dashboard","Data analytics","Tracks 2018 sales and profit by state, category and month.","Power BI, DAX, data modelling","E-commerce_sales_dashboard"],
  ["Mobile sales dashboard","Data analytics","Analyses 3,835 transactions with month-to-date and year-over-year views.","Power BI, DAX, time intelligence, data modelling","Mobile-Sales-Dashboard-using-PowerBI"]
@@ -155,7 +207,7 @@ const P = [
 const list = document.getElementById("list"), filters = document.getElementById("filters");
 function show(cat) {
   list.innerHTML = P.filter(p => cat === "All" || p[1] === cat).map(([t, c, d, k, repo, demo]) =>
-    `<article class="card"><span class="cat" data-c="${c}">${c}</span><h3>${t}</h3><p>${d}</p><div class="tags">${k.split(", ").map(x => `<span>${x}</span>`).join("")}</div><a href="${G + repo}">Code</a>${demo ? `<a href="${demo}">Live demo</a>` : ""}</article>`).join("");
+    `<article class="card"><span class="cat" data-c="${c}">${c}</span><h3>${t}</h3><p>${d}</p><div class="tags">${k.split(", ").map(x => `<span>${x}</span>`).join("")}</div><hr><a href="${G + repo}">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>${demo ? `<a href="${demo}">Live demo</a>` : ""}</article>`).join("");
   [...filters.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === cat));
 }
 for (const c of ["All", ...new Set(P.map(p => p[1]))]) {
